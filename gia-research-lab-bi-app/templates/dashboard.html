@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Gia Research Lab BI App{% endblock %}
+{% block content %}
+<section class="hero">
+  <h2>Gia Research Lab ダッシュボード</h2>
+  <p>SEO研究・LP改善・CTA / CVR分析・売上 / 利益の循環を、実データで横断表示します。</p>
+</section>
+
+<section class="card">
+  <h3>Top KPI</h3>
+  <div class="kpi-grid">
+    {% for label, value in cards %}
+      <div class="kpi-card">
+        <div class="kpi-label">{{ label }}</div>
+        <div class="kpi-value">{{ value }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="split">
+  <div class="card">
+    <h3>Growth Funnel</h3>
+    <ul class="metric-list">
+      <li>SEO流入: {{ kpi1.seo_traffic }}</li>
+      <li>LP訪問: {{ kpi1.lp_visits }}</li>
+      <li>CTAクリック: {{ kpi1.cta_clicks }}</li>
+      <li>CV: {{ kpi1.conversions }}</li>
+      <li>CTA率: {{ "{:.1%}".format(kpi1.cta_rate) }}</li>
+      <li>CVR: {{ "{:.1%}".format(kpi1.cvr) }}</li>
+      <li>売上: {{ "{:,.0f}".format(kpi1.revenue) }}</li>
+      <li>コスト: {{ "{:,.0f}".format(kpi1.cost) }}</li>
+      <li>利益: {{ "{:,.0f}".format(kpi1.profit) }}</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>SEO Operations</h3>
+    <ul class="metric-list">
+      <li>Impressions: {{ kpi2.impressions }}</li>
+      <li>Clicks: {{ kpi2.clicks }}</li>
+      <li>Search CTR: {{ "{:.1%}".format(kpi2.ctr) }}</li>
+      <li>平均順位: {{ "{:.1f}".format(kpi2.avg_position) }}</li>
+      <li>公開記事: {{ kpi2.published_articles }}</li>
+      <li>下書き記事: {{ kpi2.draft_articles }}</li>
+      <li>完了タスク: {{ kpi2.task_done }}</li>
+      <li>未完了タスク: {{ kpi2.task_open }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="split">
+  <div class="card table-card">
+    <h3>Search Console Recent</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>日付</th>
+          <th>Slug</th>
+          <th>Impressions</th>
+          <th>Clicks</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_sc %}
+          <tr>
+            <td>{{ row["日付"] }}</td>
+            <td>{{ row["Slug"] }}</td>
+            <td>{{ row["Impressions"] }}</td>
+            <td>{{ row["Clicks"] }}</td>
+            <td>{{ row["Position"] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card table-card">
+    <h3>Article Tracker</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>カテゴリ</th>
+          <th>記事タイトル</th>
+          <th>ステータス</th>
+          <th>優先度</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_articles %}
+          <tr>
+            <td>{{ row["カテゴリ"] }}</td>
+            <td>{{ row["記事タイトル"] }}</td>
+            <td>{{ row["ステータス"] }}</td>
+            <td>{{ row["優先度"] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="split">
+  <div class="card">
+    <h3>Architecture Layers</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>レイヤー</th>
+          <th>主な要素</th>
+          <th>役割</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in architecture.layers %}
+        <tr>
+          <td>{{ row["レイヤー"] }}</td>
+          <td>{{ row["主な要素"] }}</td>
+          <td>{{ row["役割"] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Research Architecture</h3>
+    <pre class="arch-text">{{ architecture.arch_text }}</pre>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Looker Studio 接続のおすすめ導線</h3>
+  <ol>
+    <li>Renderでこのアプリを公開</li>
+    <li><code>/export/summary.csv</code> を取得</li>
+    <li>Google Sheets に読み込む</li>
+    <li>Looker Studio で Sheets 接続</li>
+    <li>Looker Studio 側で PDF ダウンロード</li>
+  </ol>
+</section>
+{% endblock %}
